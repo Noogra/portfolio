@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ──────────────────────────────────────────── */
+:root {
+  --bg-base:      #070b10;
+  --bg-surface:   #0d1520;
+  --bg-elevated:  #131f2e;
+
+  --border-subtle: #1a2840;
+  --border-glow:   rgba(0, 217, 255, 0.2);
+
+  --cyan:          #00d9ff;
+  --cyan-dim:      rgba(0, 217, 255, 0.12);
+  --purple:        #a855f7;
+  --purple-dim:    rgba(168, 85, 247, 0.12);
+  --blue:          #3b82f6;
+
+  --text-base:     #e2e8f0;
+  --text-muted:    #94a3b8;
+  --text-dim:      #475569;
+}
+
+/* ─── Tailwind v4 Theme ──────────────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-bg-base:     #070b10;
+  --color-bg-surface:  #0d1520;
+  --color-bg-elevated: #131f2e;
+  --color-border-subtle: #1a2840;
+
+  --color-cyan:   #00d9ff;
+  --color-purple: #a855f7;
+  --color-blue:   #3b82f6;
+
+  --color-text-base:  #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-dim:   #475569;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-base);
+  font-family: var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Subtle tech grid texture */
+  background-image:
+    linear-gradient(rgba(0, 217, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  min-height: 100dvh;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-dim);
+}
+
+/* ─── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 217, 255, 0.18);
+  color: #fff;
+}
+
+/* ─── Focus Ring ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
