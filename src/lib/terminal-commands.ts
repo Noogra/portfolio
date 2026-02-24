@@ -1,3 +1,5 @@
+import { PROFILE, SKILL_CATEGORIES, PROJECTS } from "./profile";
+
 export type LineKind = "boot" | "prompt" | "output" | "error" | "highlight" | "ai" | "system";
 
 export interface OutputLine {
@@ -10,11 +12,10 @@ export interface TerminalCommand {
   execute: () => OutputLine[];
 }
 
-// ─── Helper ────────────────────────────────────────────────────
-const out = (text: string): OutputLine => ({ kind: "output", text });
+// ─── Helpers ───────────────────────────────────────────────────
+const out = (text: string): OutputLine => ({ kind: "output",    text });
 const hi  = (text: string): OutputLine => ({ kind: "highlight", text });
-const err = (text: string): OutputLine => ({ kind: "error", text });
-const gap = (): OutputLine => out("");
+const gap = ():             OutputLine => out("");
 
 // ─── Commands ──────────────────────────────────────────────────
 export const COMMANDS: Record<string, TerminalCommand> = {
@@ -39,8 +40,8 @@ export const COMMANDS: Record<string, TerminalCommand> = {
   whoami: {
     description: "One-liner intro",
     execute: () => [
-      hi("CS student · Full-Stack Developer · Builder"),
-      out("Turning complex problems into elegant, working software."),
+      hi(PROFILE.title),
+      out(PROFILE.tagline),
     ],
   },
 
@@ -49,28 +50,22 @@ export const COMMANDS: Record<string, TerminalCommand> = {
     execute: () => [
       hi("About me"),
       gap(),
-      out("  Hey — I'm Nir, a computer science student with a"),
-      out("  passion for full-stack development, AI systems, and clean UI."),
-      gap(),
-      out("  I enjoy the full journey: from architecting a system to"),
-      out("  polishing the last pixel of the interface."),
-      gap(),
-      out("  Currently seeking internship / junior dev opportunities."),
+      ...PROFILE.bio.map((line) => out(line === "" ? "" : `  ${line}`)),
     ],
   },
 
   skills: {
     description: "Tech stack",
-    execute: () => [
-      hi("Tech Stack"),
-      gap(),
-      out("  Languages   →  TypeScript, Python, Java, C++"),
-      out("  Frontend    →  React, Next.js, Tailwind CSS"),
-      out("  Backend     →  Node.js, Express, FastAPI"),
-      out("  Databases   →  PostgreSQL, MongoDB, Redis"),
-      out("  DevOps      →  Docker, Git, CI/CD, Vercel"),
-      out("  AI / ML     →  PyTorch, LangChain, OpenAI API"),
-    ],
+    execute: () => {
+      const maxLen = Math.max(...SKILL_CATEGORIES.map((c) => c.label.length));
+      return [
+        hi("Tech Stack"),
+        gap(),
+        ...SKILL_CATEGORIES.map((cat) =>
+          out(`  ${cat.label.padEnd(maxLen + 2)}→  ${cat.skills.join(", ")}`)
+        ),
+      ];
+    },
   },
 
   projects: {
@@ -78,15 +73,11 @@ export const COMMANDS: Record<string, TerminalCommand> = {
     execute: () => [
       hi("Featured Projects"),
       gap(),
-      out("  [ 01 ]  This Portfolio"),
-      out("          Next.js 15 · Tailwind · AI Career Agent (RAG)"),
-      gap(),
-      out("  [ 02 ]  Project Name"),
-      out("          Short description — tech stack"),
-      gap(),
-      out("  [ 03 ]  Project Name"),
-      out("          Short description — tech stack"),
-      gap(),
+      ...PROJECTS.flatMap((p) => [
+        out(`  [ ${p.number} ]  ${p.title}`),
+        out(`          ${p.tech.join(" · ")}`),
+        gap(),
+      ]),
       out("  → Scroll down to the Projects section for live demos."),
     ],
   },
@@ -96,9 +87,9 @@ export const COMMANDS: Record<string, TerminalCommand> = {
     execute: () => [
       hi("Get in touch"),
       gap(),
-      out("  Email     →  your.email@example.com"),
-      out("  GitHub    →  github.com/Noogra"),
-      out("  LinkedIn  →  linkedin.com/in/nir-beja"),
+      out(`  Email     →  ${PROFILE.contact.email}`),
+      out(`  GitHub    →  ${PROFILE.contact.github.label}`),
+      out(`  LinkedIn  →  ${PROFILE.contact.linkedin.label}`),
       gap(),
       out("  → Or scroll to the Contact section below."),
     ],

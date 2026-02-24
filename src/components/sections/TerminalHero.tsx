@@ -42,7 +42,7 @@ function Line({ kind, text }: { kind: LineKind; text: string }) {
       return (
         <div className="flex gap-2">
           <span className="shrink-0 select-none text-violet-400">AI &gt;</span>
-          <span className="whitespace-pre-wrap text-violet-300">{text}</span>
+          <span className="min-w-0 whitespace-pre-wrap break-words text-violet-300">{text}</span>
         </div>
       );
     default:
@@ -224,7 +224,7 @@ export default function TerminalHero() {
 
   // ── Render ────────────────────────────────────────────────────
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center px-4 pt-20 pb-12 sm:px-6">
+    <section id="about" className="relative flex min-h-dvh flex-col items-center justify-center px-4 pt-20 pb-12 sm:px-6">
 
       {/* Headline */}
       <motion.div
@@ -270,7 +270,7 @@ export default function TerminalHero() {
         {/* Output area */}
         <div
           ref={scrollRef}
-          className="h-72 overflow-y-auto px-5 py-4 font-mono text-sm leading-6 sm:h-80"
+          className="h-64 overflow-y-auto overflow-x-hidden px-4 py-4 font-mono text-xs leading-5 sm:h-80 sm:px-5 sm:text-sm sm:leading-6"
         >
           {lines.map((line) =>
             line.kind === "prompt" ? (
@@ -278,7 +278,7 @@ export default function TerminalHero() {
                 <span className={`shrink-0 select-none ${mode === "ai" ? "text-violet-400" : "text-(--cyan)"}`}>
                   {line.kind === "prompt" && (aiHistory.current.length > 0 || mode === "command") ? activePrompt : PROMPT}
                 </span>
-                <span className="text-(--text-base)">{line.text}</span>
+                <span className="min-w-0 break-all text-(--text-base)">{line.text}</span>
               </div>
             ) : (
               <Line key={line.id} kind={line.kind} text={line.text} />
@@ -289,7 +289,7 @@ export default function TerminalHero() {
           {isStreaming && (
             <div className="flex gap-2">
               <span className="shrink-0 select-none text-violet-400">AI &gt;</span>
-              <span className="whitespace-pre-wrap text-violet-300">
+              <span className="min-w-0 whitespace-pre-wrap break-words text-violet-300">
                 {streamingText}
                 <span className="animate-pulse">▋</span>
               </span>

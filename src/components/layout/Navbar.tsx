@@ -11,7 +11,8 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled,  setScrolled]  = useState(false);
+  const [menuOpen,  setMenuOpen]  = useState(false);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 24);
@@ -19,25 +20,29 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
+        scrolled || menuOpen
           ? "border-b border-(--border-subtle) bg-(--bg-base)/80 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+
         {/* Logo */}
         <Link
           href="/"
+          onClick={closeMenu}
           className="font-mono text-sm font-semibold tracking-widest text-(--cyan) uppercase hover:opacity-75 transition-opacity"
         >
           &lt;Nir /&gt;
         </Link>
 
-        {/* Links */}
-        <ul className="flex items-center gap-7">
+        {/* Desktop links */}
+        <ul className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={href}>
               <Link
@@ -49,7 +54,52 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
+
+        {/* Hamburger — mobile only */}
+        <button
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          className="md:hidden relative h-8 w-8 text-(--text-muted) hover:text-(--cyan) transition-colors"
+        >
+          <span
+            className={`absolute left-1 right-1 h-px bg-current origin-center transition-all duration-300 ${
+              menuOpen ? "top-1/2 rotate-45" : "top-2"
+            }`}
+          />
+          <span
+            className={`absolute left-1 right-1 h-px bg-current top-1/2 transition-opacity duration-200 ${
+              menuOpen ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          <span
+            className={`absolute left-1 right-1 h-px bg-current origin-center transition-all duration-300 ${
+              menuOpen ? "top-1/2 -rotate-45" : "bottom-2"
+            }`}
+          />
+        </button>
       </nav>
+
+      {/* Mobile drawer */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+          menuOpen ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+        } border-b border-(--border-subtle) bg-(--bg-base)/95 backdrop-blur-xl`}
+      >
+        <ul className="flex flex-col px-4 py-3">
+          {NAV_LINKS.map(({ label, href }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={closeMenu}
+                className="block font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200 py-3 border-b border-(--border-subtle) last:border-0"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   );
 }

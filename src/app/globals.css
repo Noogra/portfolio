@@ -57,6 +57,7 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
   /* Subtle tech grid texture */
   background-image:
     linear-gradient(rgba(0, 217, 255, 0.025) 1px, transparent 1px),

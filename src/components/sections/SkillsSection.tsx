@@ -55,11 +55,12 @@ function CategoryCard({ category, index }: { category: SkillCategory; index: num
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: "easeOut" }}
+      style={{ willChange: "transform" }}
       className="flex flex-col gap-4 rounded-xl border border-(--border-subtle) bg-(--bg-surface) p-6
-                 transition-all duration-300
-                 hover:-translate-y-1
+                 transition-[border-color,box-shadow] duration-300
                  hover:border-(--border-glow)
                  hover:shadow-[0_0_40px_rgba(0,217,255,0.06)]"
     >
@@ -89,7 +90,7 @@ function CategoryCard({ category, index }: { category: SkillCategory; index: num
 // ─── Section ──────────────────────────────────────────────────
 export default function SkillsSection() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="skills" className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 lg:py-28">
 
       {/* Header */}
       <motion.div

@@ -12,11 +12,12 @@ export default function ProjectCard({ project, index }: Props) {
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: "easeOut" }}
+      style={{ willChange: "transform" }}
       className="group flex flex-col rounded-xl border border-(--border-subtle) bg-(--bg-surface) p-6
-                 transition-all duration-300
-                 hover:-translate-y-1
+                 transition-[border-color,box-shadow] duration-300
                  hover:border-(--border-glow)
                  hover:shadow-[0_0_40px_rgba(0,217,255,0.07)]"
     >
@@ -49,15 +50,17 @@ export default function ProjectCard({ project, index }: Props) {
 
       {/* Links */}
       <div className="flex items-center gap-4">
-        <Link
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 font-mono text-xs text-(--text-muted) transition-colors hover:text-(--cyan)"
-        >
-          <GitHubIcon />
-          GitHub
-        </Link>
+        {project.github && (
+          <Link
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 font-mono text-xs text-(--text-muted) transition-colors hover:text-(--cyan)"
+          >
+            <GitHubIcon />
+            GitHub
+          </Link>
+        )}
         {project.demo && (
           <Link
             href={project.demo}

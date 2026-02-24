@@ -1,0 +1,134 @@
+// ─────────────────────────────────────────────────────────────
+//  SINGLE SOURCE OF TRUTH
+//  All personal data lives here. Edit this file to update the
+//  terminal commands, skills grid, project cards, and contact
+//  section simultaneously.
+// ─────────────────────────────────────────────────────────────
+
+// ─── Types ────────────────────────────────────────────────────
+export interface Project {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  tech: string[];
+  github?: string;
+  demo?: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  label: string;
+  /** Tailwind text-color class applied to the category label */
+  accent: string;
+  skills: string[];
+}
+
+// ─── Personal Info ────────────────────────────────────────────
+export const PROFILE = {
+  name: "Nir Beja",
+  title: "CS Student · Full-Stack Developer · Builder",
+  tagline: "Turning complex problems into elegant, working software.",
+  bio: [
+    "Hey — I'm Nir, a computer science student with a",
+    "passion for full-stack development, AI systems, and clean UI.",
+    "",
+    "I enjoy the full journey: from architecting a system to",
+    "polishing the last pixel of the interface.",
+    "",
+    "Currently seeking internship / junior dev opportunities.",
+  ],
+  contact: {
+    email: "bejanir@gmail.com",
+    github: {
+      url:   "https://github.com/Noogra",
+      label: "github.com/Noogra",
+    },
+    linkedin: {
+      url:   "https://www.linkedin.com/in/nir-beja-03732b2a6/",
+      label: "linkedin.com/in/nir-beja",
+    },
+  },
+} as const;
+
+// ─── Skills ───────────────────────────────────────────────────
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id:     "languages",
+    label:  "Languages",
+    accent: "text-cyan-400",
+    skills: ["TypeScript", "JavaScript", "Java", "C", "C++"],
+  },
+  {
+    id:     "frontend",
+    label:  "Frontend",
+    accent: "text-blue-400",
+    skills: ["React", "Next.js", "Tailwind CSS", "HTML / CSS"],
+  },
+  {
+    id:     "backend",
+    label:  "Backend",
+    accent: "text-emerald-400",
+    skills: ["Node.js", "REST"],
+  },
+  {
+    id:     "databases",
+    label:  "Databases",
+    accent: "text-violet-400",
+    skills: ["MongoDB", "MySQL"],
+  },
+  {
+    id:     "devops",
+    label:  "DevOps & Tools",
+    accent: "text-amber-400",
+    skills: ["Git", "GitHub Actions", "Vercel", "Linux", "Unity", "Android Studio"],
+  },
+  {
+    id:     "ai",
+    label:  "AI / ML",
+    accent: "text-pink-400",
+    skills: ["OpenAI API", "Anthropic API", "Claude Code"],
+  },
+];
+
+// ─── Projects ─────────────────────────────────────────────────
+export const PROJECTS: Project[] = [
+  {
+    id:          "portfolio",
+    number:      "01",
+    title:       "Developer Portfolio",
+    description: "This site. A high-end CS portfolio with an interactive terminal hero, AI Career Agent (RAG), and animated project showcase.",
+    tech:        ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    github:      "https://github.com/Noogra/portfolio",
+    demo:        "https://yourportfolio.vercel.app",
+  },
+  {
+    id:          "phonestop",
+    number:      "02",
+    title:       "PhoneStop E-commerce & Business Management System",
+    description: "A full-stack e-commerce solution tailored for a physical cellular store. Features a dynamic storefront, a secure Admin Dashboard, automated inventory management with low-stock alerts, and an AI-driven financial module that processes invoices and tracks supplier debts using LLMs.",
+    tech:        ["React", "Node.js", "Tailwind CSS", "SQLite", "Anthropic API", "Recharts"],
+  },
+];
+
+// ─── Tag colour map ────────────────────────────────────────────
+export const TAG_COLORS: Record<string, string> = {
+  "Next.js":      "text-slate-300   border-slate-300/20  bg-slate-300/5",
+  "TypeScript":   "text-blue-400    border-blue-400/20   bg-blue-400/5",
+  "JavaScript":   "text-yellow-300  border-yellow-300/20 bg-yellow-300/5",
+  "React":        "text-cyan-400    border-cyan-400/20   bg-cyan-400/5",
+  "Tailwind CSS": "text-sky-400     border-sky-400/20    bg-sky-400/5",
+  "Framer Motion":"text-purple-400  border-purple-400/20 bg-purple-400/5",
+  "Python":       "text-yellow-400  border-yellow-400/20 bg-yellow-400/5",
+  "FastAPI":      "text-emerald-400 border-emerald-400/20 bg-emerald-400/5",
+  "Node.js":      "text-green-400   border-green-400/20  bg-green-400/5",
+  "PostgreSQL":   "text-indigo-400  border-indigo-400/20 bg-indigo-400/5",
+  "MongoDB":      "text-green-500   border-green-500/20  bg-green-500/5",
+  "Docker":       "text-blue-300    border-blue-300/20   bg-blue-300/5",
+  "SQLite":       "text-orange-400  border-orange-400/20 bg-orange-400/5",
+  "Anthropic API":"text-violet-400  border-violet-400/20 bg-violet-400/5",
+  "Recharts":     "text-rose-400    border-rose-400/20   bg-rose-400/5",
+};
+
+export const TAG_DEFAULT =
+  "text-(--text-dim) border-(--border-subtle) bg-(--bg-elevated)";

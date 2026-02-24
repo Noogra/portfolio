@@ -21,7 +21,7 @@ export default function ProjectShowcase() {
   );
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="projects" className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 lg:py-28">
 
       {/* Header */}
       <motion.div
