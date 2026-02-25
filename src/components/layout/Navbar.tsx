@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
@@ -22,6 +21,22 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Always scrolls to the section, even if the hash is already in the URL.
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const id = href.replace("#", "");
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    history.pushState(null, "", href);
+    closeMenu();
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.pushState(null, "", "/");
+    closeMenu();
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -33,24 +48,25 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
 
         {/* Logo */}
-        <Link
+        <a
           href="/"
-          onClick={closeMenu}
+          onClick={handleLogoClick}
           className="font-mono text-sm font-semibold tracking-widest text-(--cyan) uppercase hover:opacity-75 transition-opacity"
         >
           &lt;Nir /&gt;
-        </Link>
+        </a>
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={href}>
-              <Link
+              <a
                 href={href}
-                className="font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200"
+                onClick={(e) => handleNavClick(e, href)}
+                className="font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200 cursor-pointer"
               >
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -89,13 +105,13 @@ export default function Navbar() {
         <ul className="flex flex-col px-4 py-3">
           {NAV_LINKS.map(({ label, href }) => (
             <li key={href}>
-              <Link
+              <a
                 href={href}
-                onClick={closeMenu}
-                className="block font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200 py-3 border-b border-(--border-subtle) last:border-0"
+                onClick={(e) => handleNavClick(e, href)}
+                className="block font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200 py-3 border-b border-(--border-subtle) last:border-0 cursor-pointer"
               >
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
