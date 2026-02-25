@@ -1,15 +1,37 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { PROFILE, SKILL_CATEGORIES, PROJECTS } from "@/lib/profile";
 
 // Vercel: allow up to 30s for streaming AI responses
 export const maxDuration = 30;
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-const SYSTEM_PROMPT = `You are an AI assistant embedded in a developer portfolio terminal.
-The developer is a CS student skilled in TypeScript, Python, React, Next.js, Node.js, FastAPI, PostgreSQL, Docker, and AI/ML tooling.
-Answer questions about their skills, projects, background, and experience.
-Keep responses concise and terminal-friendly — plain text only, no markdown headers or bullet symbols.
-Use short lines. Keep answers under 120 words unless a detailed technical explanation is needed.`;
+const skills = SKILL_CATEGORIES
+  .map((c) => `${c.label}: ${c.skills.join(", ")}`)
+  .join("\n");
+
+const projects = PROJECTS
+  .map((p) => `${p.title} — ${p.tech.join(", ")}. ${p.description}`)
+  .join("\n");
+
+const SYSTEM_PROMPT = `You are an AI assistant embedded in ${PROFILE.name}'s developer portfolio terminal.
+
+About ${PROFILE.name}:
+${PROFILE.bio.filter(Boolean).join(" ")}
+
+Skills:
+${skills}
+
+Projects:
+${projects}
+
+Contact: ${PROFILE.contact.email} | ${PROFILE.contact.github.url} | ${PROFILE.contact.linkedin.url}
+
+Rules:
+- Answer questions about ${PROFILE.name}'s skills, projects, background, and experience only.
+- Be concise — keep answers under 60 words. No fluff.
+- Plain text only. No markdown, no bullet symbols, no headers.
+- Short lines. Terminal-friendly.`;
 
 export async function POST(req: Request) {
   const { message, history } = await req.json() as {
