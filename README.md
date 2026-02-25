@@ -2,7 +2,7 @@
 
 > A high-end, futuristic developer portfolio with an interactive terminal, AI career agent, and animated project showcase. Built for developers who want their GitHub to speak for itself.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-nir.dev-00d9ff?style=flat-square&logo=vercel&logoColor=white)](https://yourportfolio.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-nir.dev-00d9ff?style=flat-square&logo=vercel&logoColor=white)](https://portfolio-seven-beryl-20.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)

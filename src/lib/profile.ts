@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     description: "This site. A high-end CS portfolio with an interactive terminal hero, AI Career Agent (RAG), and animated project showcase.",
     tech:        ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     github:      "https://github.com/Noogra/portfolio",
-    demo:        "https://yourportfolio.vercel.app",
+    demo:        "https://portfolio-seven-beryl-20.vercel.app/",
   },
   {
     id:          "phonestop",
