@@ -244,7 +244,7 @@ export default function TerminalHero() {
           .
         </h1>
         <p className="mt-3 font-mono text-sm text-(--text-muted) sm:text-base">
-          Full-stack developer &amp; CS student.{" "}
+          Full-stack developer &amp; builder.{" "}
           <span className="text-(--cyan)">I build things.</span>
         </p>
       </motion.div>

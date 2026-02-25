@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default:  "Nir Beja | Full-Stack Developer & CS Student",
+    default:  "Nir Beja | Full-Stack Developer",
     template: "%s | Nir Beja",
   },
   description:
-    "CS student and full-stack developer building elegant software — " +
-    "Next.js, TypeScript, Python, AI/ML. Open to internships and junior roles.",
+    "Full-stack developer building elegant software — " +
+    "Next.js, TypeScript, AI/ML. Open to junior and collaboration opportunities.",
   keywords: [
     "Nir Beja",
     "full-stack developer",
@@ -49,18 +49,18 @@ export const metadata: Metadata = {
     locale:      "en_US",
     url:         BASE_URL,
     siteName:    "Nir Beja — Portfolio",
-    title:       "Nir Beja | Full-Stack Developer & CS Student",
+    title:       "Nir Beja | Full-Stack Developer",
     description:
-      "CS student and full-stack developer building elegant software — " +
-      "Next.js, TypeScript, Python, AI/ML.",
+      "Full-stack developer building elegant software — " +
+      "Next.js, TypeScript, AI/ML.",
   },
 
   twitter: {
     card:        "summary_large_image",
-    title:       "Nir Beja | Full-Stack Developer & CS Student",
+    title:       "Nir Beja | Full-Stack Developer",
     description:
-      "CS student and full-stack developer building elegant software — " +
-      "Next.js, TypeScript, Python, AI/ML.",
+      "Full-stack developer building elegant software — " +
+      "Next.js, TypeScript, AI/ML.",
     creator:     "@yourtwitter", // update if you have one
   },
 

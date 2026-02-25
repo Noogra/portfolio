@@ -27,16 +27,16 @@ export interface SkillCategory {
 // ─── Personal Info ────────────────────────────────────────────
 export const PROFILE = {
   name: "Nir Beja",
-  title: "CS Student · Full-Stack Developer · Builder",
+  title: "Full-Stack Developer · Builder",
   tagline: "Turning complex problems into elegant, working software.",
   bio: [
-    "Hey — I'm Nir, a computer science student with a",
-    "passion for full-stack development, AI systems, and clean UI.",
+    "Hey — I'm Nir, a full-stack developer with a",
+    "passion for building products, AI systems, and clean UI.",
     "",
     "I enjoy the full journey: from architecting a system to",
     "polishing the last pixel of the interface.",
     "",
-    "Currently seeking internship / junior dev opportunities.",
+    "Currently open to junior developer and collaboration opportunities.",
   ],
   contact: {
     email: "bejanir@gmail.com",

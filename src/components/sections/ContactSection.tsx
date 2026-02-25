@@ -105,7 +105,7 @@ export default function ContactSection() {
           className="flex flex-col gap-8"
         >
           <p className="text-(--text-muted) leading-relaxed max-w-sm">
-            I&apos;m currently open to internships, junior roles, and interesting
+            I&apos;m currently open to junior roles, freelance work, and interesting
             project collaborations. If you have an opportunity or just want to
             connect — my inbox is open.
           </p>
