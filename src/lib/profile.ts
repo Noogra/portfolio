@@ -105,9 +105,11 @@ export const PROJECTS: Project[] = [
   {
     id:          "phonestop",
     number:      "02",
-    title:       "PhoneStop E-commerce & Business Management System",
+    title:       "Tech Store E-commerce & Business Management System",
     description: "A full-stack e-commerce solution tailored for a physical cellular store. Features a dynamic storefront, a secure Admin Dashboard, automated inventory management with low-stock alerts, and an AI-driven financial module that processes invoices and tracks supplier debts using LLMs.",
     tech:        ["React", "Node.js", "Tailwind CSS", "SQLite", "Anthropic API", "Recharts"],
+    github:      "https://github.com/Noogra/ecommerce-tech-store",
+    demo:        "https://ecommerce-tech-store-ecru.vercel.app/",
   },
 ];
 
