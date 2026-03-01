@@ -3,15 +3,18 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { PROJECTS } from "@/lib/projects-data";
+import { SKILL_CATEGORIES } from "@/lib/skills-data";
 import ProjectCard from "@/components/ui/ProjectCard";
 
 export default function ProjectShowcase() {
   const [active, setActive] = useState("All");
 
   const filters = useMemo(() => {
-    const tags = new Set<string>();
-    PROJECTS.forEach((p) => p.tech.forEach((t) => tags.add(t)));
-    return ["All", ...Array.from(tags)];
+    const projectTech = new Set(PROJECTS.flatMap((p) => p.tech));
+    const inSync = SKILL_CATEGORIES
+      .flatMap((c) => c.skills)
+      .filter((s) => projectTech.has(s));
+    return ["All", ...Array.from(new Set(inSync))];
   }, []);
 
   const visible = useMemo(

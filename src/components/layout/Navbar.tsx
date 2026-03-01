@@ -1,39 +1,47 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 const NAV_LINKS = [
-  { label: "About",    href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Skills",   href: "#skills" },
   { label: "Contact",  href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [scrolled,  setScrolled]  = useState(false);
-  const [menuOpen,  setMenuOpen]  = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeId = useScrollSpy();
 
+  // Navbar background on scroll
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  // Restore scroll position on direct link / page refresh (e.g. /#contact)
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const el = document.querySelector(hash);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 300);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
-  // Always scrolls to the section, even if the hash is already in the URL.
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const id = href.replace("#", "");
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    history.pushState(null, "", href);
     closeMenu();
   };
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
-    history.pushState(null, "", "/");
+    history.replaceState(null, "", "/");
     closeMenu();
   };
 
@@ -58,17 +66,24 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map(({ label, href }) => (
-            <li key={href}>
-              <a
-                href={href}
-                onClick={(e) => handleNavClick(e, href)}
-                className="font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200 cursor-pointer"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map(({ label, href }) => {
+            const isActive = href === `#${activeId}`;
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  onClick={(e) => handleNavClick(e, href)}
+                  className={`font-mono text-sm transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? "text-(--cyan)"
+                      : "text-(--text-muted) hover:text-(--cyan)"
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Hamburger — mobile only */}
@@ -103,17 +118,24 @@ export default function Navbar() {
         } border-b border-(--border-subtle) bg-(--bg-base)/95 backdrop-blur-xl`}
       >
         <ul className="flex flex-col px-4 py-3">
-          {NAV_LINKS.map(({ label, href }) => (
-            <li key={href}>
-              <a
-                href={href}
-                onClick={(e) => handleNavClick(e, href)}
-                className="block font-mono text-sm text-(--text-muted) hover:text-(--cyan) transition-colors duration-200 py-3 border-b border-(--border-subtle) last:border-0 cursor-pointer"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map(({ label, href }) => {
+            const isActive = href === `#${activeId}`;
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  onClick={(e) => handleNavClick(e, href)}
+                  className={`block font-mono text-sm transition-colors duration-200 py-3 border-b border-(--border-subtle) last:border-0 cursor-pointer ${
+                    isActive
+                      ? "text-(--cyan)"
+                      : "text-(--text-muted) hover:text-(--cyan)"
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </header>

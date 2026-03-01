@@ -48,6 +48,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* 64px navbar + 8px breathing room */
   color-scheme: dark;
 }
 

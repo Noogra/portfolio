@@ -56,21 +56,26 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 | Category | Skills |
 |---|---|
 | Languages | TypeScript, JavaScript, Java, C, C++ |
-| Frontend | React, Next.js, Tailwind CSS, HTML / CSS |
-| Backend | Node.js, REST |
-| Databases | MongoDB, MySQL |
+| Frontend | React, Next.js, Tailwind CSS, Framer Motion, HTML / CSS |
+| Backend | Node.js, REST, Socket.io |
+| Databases | MongoDB, MySQL, SQLite |
 | DevOps & Tools | Git, GitHub Actions, Vercel, Linux, Unity, Android Studio |
 | AI / ML | OpenAI API, Anthropic API, Claude Code |
+
+## Project Filter ↔ Skills Sync Rule
+`ProjectShowcase` filter derives from `SKILL_CATEGORIES` (flattened, category order), filtered to skills that appear in ≥1 project. **To add a new project with a new tech: add that tech to `SKILL_CATEGORIES` in `profile.ts`** — the filter includes it automatically. A project tech tag NOT in `SKILL_CATEGORIES` is silently excluded from the filter.
 
 ## Current Projects
 | # | Title | Tech | GitHub | Demo |
 |---|---|---|---|---|
 | 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | ✅ | ✅ |
-| 02 | PhoneStop E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API, Recharts | pending | — |
+| 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API | ✅ | ✅ |
+| 03 | SyncSession | React, Node.js, MongoDB, Socket.io | ✅ github.com/Noogra/jamoveo | ✅ jamoveo-eight.vercel.app |
 
 ## Terminal Features
 - Boot sequence (3 lines, staggered 350ms)
-- Commands: `help`, `whoami`, `about`, `skills`, `projects`, `contact`, `clear`, `ask-ai`
+- Commands: `help`, `whoami`, `about`, `skills`, `projects`, `show <id>`, `contact`, `clear`, `ask-ai`
+- `show <project-id>` — displays full project detail (description, tech, links). Parsed via `[verb, ...args]` split in `handleCommand` before COMMANDS lookup. `showProject(id)` exported from `terminal-commands.ts`.
 - Arrow Up/Down history navigation
 - `ask-ai` → enters AI mode (`ai@portfolio:~$` violet prompt), full streaming with `▋` cursor
 - `exit` / `clear` → return to command mode
@@ -89,11 +94,11 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 - 60-word response limit enforced in system prompt rules
 - Model: `claude-haiku-4-5-20251001`, `max_tokens: 512`, streaming via `ReadableStream`
 
-## Navbar Scroll Behavior
-- All nav links use `handleNavClick` — `e.preventDefault()` + `scrollIntoView({ behavior: 'smooth' })` + `history.pushState`
-- Re-clicking the same section scrolls again (no browser no-op)
-- Logo uses `handleLogoClick` — scrolls to top + pushState to `/`
-- No Next.js `<Link>` used for anchor nav — plain `<a>` with imperative scroll
+## Navbar Scroll & SPA Architecture
+- `src/hooks/useScrollSpy.ts` — custom IntersectionObserver hook (`rootMargin: "-20% 0px -40% 0px"`). SECTION_IDS = `["projects", "skills", "contact"]` (no "about" — logo handles top). `history.scrollRestoration = "manual"` runs at **module load time** (earliest possible). IO callbacks are silently ignored for the first **500ms** after mount (blackout ref) to prevent hydration layout shifts from corrupting state. `scroll` listener handles two edge cases: `scrollY < 50` → clears activeId + strips hash; `innerHeight + scrollY >= body.offsetHeight - 50` → forces `contact` active.
+- `Navbar.tsx` — NAV_LINKS = Projects, Skills, Contact (no About). Consumes `useScrollSpy()` — active link glows cyan. Click handler: `scrollIntoView({ behavior: 'smooth' })` + `closeMenu()`. Logo: `scrollTo({ top: 0 })` + `replaceState("/")`.
+- Direct link / refresh restore: `useEffect` on mount reads `window.location.hash`, `scrollIntoView` after **300ms** (gives Next.js time to settle before we override).
+- `globals.css` `html` block: `scroll-padding-top: 4.5rem` — section headers clear the navbar for both `scrollIntoView` and native hash jumps.
 
 ## README
 - Fully overhauled — professional recruiter-facing README in the repo root

@@ -24,14 +24,15 @@ export const COMMANDS: Record<string, TerminalCommand> = {
     execute: () => [
       hi("Available commands:"),
       gap(),
-      out("  help       → show this message"),
-      out("  whoami     → one-liner intro"),
-      out("  about      → full bio"),
-      out("  skills     → tech stack"),
-      out("  projects   → featured projects"),
-      out("  contact    → get in touch"),
-      out("  ask-ai     → enter AI conversation mode"),
-      out("  clear      → clear the terminal"),
+      out("  help              → show this message"),
+      out("  whoami            → one-liner intro"),
+      out("  about             → full bio"),
+      out("  skills            → tech stack"),
+      out("  projects          → featured projects"),
+      out("  show <project>    → project details  (e.g. show syncsession)"),
+      out("  contact           → get in touch"),
+      out("  ask-ai            → enter AI conversation mode"),
+      out("  clear             → clear the terminal"),
       gap(),
       out("Tip: use ↑ / ↓ to navigate command history."),
     ],
@@ -95,6 +96,21 @@ export const COMMANDS: Record<string, TerminalCommand> = {
     ],
   },
 };
+
+// ─── Show project detail ────────────────────────────────────────
+export function showProject(id: string): OutputLine[] | null {
+  const p = PROJECTS.find((proj) => proj.id === id.toLowerCase());
+  if (!p) return null;
+  return [
+    hi(`[ ${p.number} ]  ${p.title}`),
+    gap(),
+    out(`  ${p.description}`),
+    gap(),
+    out(`  Tech    →  ${p.tech.join(" · ")}`),
+    ...(p.github ? [out(`  GitHub  →  ${p.github}`)] : [out("  GitHub  →  (coming soon)")]),
+    ...(p.demo   ? [out(`  Demo    →  ${p.demo}`)]   : [out("  Demo    →  (coming soon)")]),
+  ];
+}
 
 // ─── Boot sequence lines ────────────────────────────────────────
 export const BOOT_SEQUENCE: string[] = [

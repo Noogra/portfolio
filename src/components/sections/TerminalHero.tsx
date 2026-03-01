@@ -8,6 +8,7 @@ import {
   COMMANDS,
   LineKind,
   PROMPT,
+  showProject,
 } from "@/lib/terminal-commands";
 
 // ─── Types ──────────────────────────────────────────────────────
@@ -146,7 +147,18 @@ export default function TerminalHero() {
       return;
     }
 
-    const command = COMMANDS[cmd.toLowerCase()];
+    const [verb, ...args] = cmd.toLowerCase().split(/\s+/);
+
+    if (verb === "show" && args.length > 0) {
+      const result = showProject(args[0]);
+      const outputLines: TerminalLine[] = result
+        ? result.map((l) => ({ id: uid(), kind: l.kind, text: l.text }))
+        : [{ id: uid(), kind: "error", text: `show: unknown project '${args[0]}'  (type 'projects' to list all)` }];
+      setLines((prev) => [...prev, promptLine, ...outputLines]);
+      return;
+    }
+
+    const command = COMMANDS[verb];
     const outputLines: TerminalLine[] = command
       ? command.execute().map((l) => ({ id: uid(), kind: l.kind, text: l.text }))
       : [{ id: uid(), kind: "error", text: `command not found: ${cmd}  (type 'help' for a list)` }];

@@ -63,19 +63,19 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id:     "frontend",
     label:  "Frontend",
     accent: "text-blue-400",
-    skills: ["React", "Next.js", "Tailwind CSS", "HTML / CSS"],
+    skills: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "HTML / CSS"],
   },
   {
     id:     "backend",
     label:  "Backend",
     accent: "text-emerald-400",
-    skills: ["Node.js", "REST"],
+    skills: ["Node.js", "REST", "Socket.io"],
   },
   {
     id:     "databases",
     label:  "Databases",
     accent: "text-violet-400",
-    skills: ["MongoDB", "MySQL"],
+    skills: ["MongoDB", "MySQL", "SQLite"],
   },
   {
     id:     "devops",
@@ -107,9 +107,18 @@ export const PROJECTS: Project[] = [
     number:      "02",
     title:       "Tech Store E-commerce & Business Management System",
     description: "A full-stack e-commerce solution tailored for a physical cellular store. Features a dynamic storefront, a secure Admin Dashboard, automated inventory management with low-stock alerts, and an AI-driven financial module that processes invoices and tracks supplier debts using LLMs.",
-    tech:        ["React", "Node.js", "Tailwind CSS", "SQLite", "Anthropic API", "Recharts"],
+    tech:        ["React", "Node.js", "Tailwind CSS", "SQLite", "Anthropic API"],
     github:      "https://github.com/Noogra/ecommerce-tech-store",
     demo:        "https://ecommerce-tech-store-ecru.vercel.app/",
+  },
+  {
+    id:          "syncsession",
+    number:      "03",
+    title:       "SyncSession",
+    description: "A real-time rehearsal platform for musicians, built on WebSocket synchronization via Socket.io. Admins create live sessions and control song selection while all connected players are instantly locked in sync — each seeing lyrics and chords adapted to their chosen instrument.",
+    tech:        ["React", "Node.js", "MongoDB", "Socket.io"],
+    github:      "https://github.com/Noogra/jamoveo",
+    demo:        "https://jamoveo-eight.vercel.app/",
   },
 ];
 
@@ -129,7 +138,7 @@ export const TAG_COLORS: Record<string, string> = {
   "Docker":       "text-blue-300    border-blue-300/20   bg-blue-300/5",
   "SQLite":       "text-orange-400  border-orange-400/20 bg-orange-400/5",
   "Anthropic API":"text-violet-400  border-violet-400/20 bg-violet-400/5",
-  "Recharts":     "text-rose-400    border-rose-400/20   bg-rose-400/5",
+  "Socket.io":    "text-teal-400    border-teal-400/20   bg-teal-400/5",
 };
 
 export const TAG_DEFAULT =
