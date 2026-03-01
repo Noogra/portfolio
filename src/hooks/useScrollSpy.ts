@@ -24,9 +24,17 @@ if (typeof window !== "undefined") {
       if (top !== 0) _nativeScrollTo(xOrOptions as any, y);
     } as typeof window.scrollTo;
 
-    // Restore the native implementation after Next.js has settled.
+    // FLICKER FIX: Override CSS scroll-behavior to 'auto' for the hydration
+    // window. With scroll-behavior:smooth in the CSS, any scroll that slips
+    // past the intercept (or is triggered by the browser itself) would visually
+    // animate, making the brief upward pull visible. Forcing 'auto' makes every
+    // scroll during this window physically instant — nothing for the eye to catch.
+    document.documentElement.style.scrollBehavior = "auto";
+
+    // Restore both the native scrollTo and the CSS smooth behavior once settled.
     setTimeout(() => {
       window.scrollTo = _nativeScrollTo;
+      document.documentElement.style.scrollBehavior = "";
     }, 2000);
   }
 }

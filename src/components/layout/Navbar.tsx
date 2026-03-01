@@ -21,18 +21,24 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  // Hydration lock: snap to hash immediately, then re-enforce every 50ms for
-  // 2 seconds — long enough to outlast Next.js App Router's initialization.
-  // The window.scrollTo intercept in useScrollSpy handles the root cause;
-  // this lock is the safety net in case anything else moves the page.
+  // Hydration guard: snap to the hash element immediately on mount, then listen
+  // for any scroll that moves us away and correct it once. Using a scroll event
+  // instead of setInterval avoids continuous re-snapping that can cause its own
+  // micro-flickers. scroll-behavior is already overridden to 'auto' at module
+  // level in useScrollSpy, so all corrections here are visually instant.
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return;
     const el = document.querySelector(hash);
     if (!el) return;
+
     el.scrollIntoView({ behavior: "instant" });
-    const lock = setInterval(() => el.scrollIntoView({ behavior: "instant" }), 50);
-    setTimeout(() => clearInterval(lock), 2000);
+
+    const onUnwantedScroll = () => {
+      if (window.scrollY < 200) el.scrollIntoView({ behavior: "instant" });
+    };
+    window.addEventListener("scroll", onUnwantedScroll, { passive: true });
+    setTimeout(() => window.removeEventListener("scroll", onUnwantedScroll), 2000);
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
