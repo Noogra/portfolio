@@ -2,10 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Kill browser scroll restoration at module load time — the earliest possible
-// moment on the client — so it cannot fight our custom hash-restore logic.
-if (typeof window !== "undefined" && "scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
+// ── Module-level: executes at JS parse time, before React/Next.js hydrates ──
+//
+// This is the earliest point we can intercept the browser + Next.js scroll war.
+if (typeof window !== "undefined") {
+  // Tell the browser not to auto-restore scroll position on back/forward nav.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  // ROOT CAUSE FIX: Next.js App Router calls window.scrollTo(0, 0) during its
+  // internal router initialization / hydration phase. Intercept and drop any
+  // scroll-to-top call for 2 seconds if the page loaded with a hash anchor.
+  if (window.location.hash) {
+    const _nativeScrollTo = window.scrollTo.bind(window);
+
+    window.scrollTo = function (xOrOptions?: number | ScrollToOptions, y?: number): void {
+      const top =
+        typeof xOrOptions === "object"
+          ? (xOrOptions?.top ?? 0)
+          : Number(xOrOptions ?? 0);
+      // Pass through any scroll that isn't going to the top; drop the rest.
+      if (top !== 0) _nativeScrollTo(xOrOptions as any, y);
+    } as typeof window.scrollTo;
+
+    // Restore the native implementation after Next.js has settled.
+    setTimeout(() => {
+      window.scrollTo = _nativeScrollTo;
+    }, 2000);
+  }
 }
 
 const SECTION_IDS = ["projects", "skills", "contact"] as const;
@@ -18,18 +41,16 @@ const LAST_SECTION = SECTION_IDS[SECTION_IDS.length - 1];
  */
 export function useScrollSpy(): string {
   const [activeId, setActiveId] = useState("");
-  const visible  = useRef<Set<string>>(new Set());
-  const mountedAt = useRef(0);
+  const visible   = useRef<Set<string>>(new Set());
+  // Initialized at hook creation time (not inside useEffect) so the 2-second
+  // protection window in the scroll listener starts as early as possible.
+  const mountedAt = useRef(Date.now());
 
   useEffect(() => {
-    mountedAt.current = Date.now();
-
-    // ── Intersection Observer ──────────────────────────────────────
+    // ── Intersection Observer ────────────────────────────────────────
     const observer = new IntersectionObserver(
       (entries) => {
-        // Blackout period: ignore IO callbacks for the first 500ms after
-        // mount. Next.js hydration can cause layout shifts that make the
-        // observer fire spuriously and corrupt the active section / URL.
+        // 500ms blackout: ignore IO callbacks during initial hydration shifts.
         if (Date.now() - mountedAt.current < 500) return;
 
         for (const entry of entries) {
@@ -56,16 +77,18 @@ export function useScrollSpy(): string {
       if (el) observer.observe(el);
     }
 
-    // ── Scroll listener: top reset + bottom fallback ───────────────
+    // ── Scroll listener: top reset + bottom fallback ─────────────────
     const handleScroll = () => {
-      // Top-of-page reset: clear active state and strip the hash
       if (window.scrollY < 50) {
+        // COMPOUNDING BUG FIX: if the page loaded with a hash, don't strip it
+        // for the first 2 seconds. Any scrollY=0 during this window is a
+        // programmatic hydration scroll, not the user at the top of the page.
+        if (window.location.hash && Date.now() - mountedAt.current < 2000) return;
         setActiveId("");
         history.replaceState(null, "", window.location.pathname);
         return;
       }
-      // Bottom-of-page fallback: IO can miss the last section when its
-      // top has already scrolled past the observation band.
+      // Bottom-of-page fallback
       if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 50) {
         setActiveId(LAST_SECTION);
         history.replaceState(null, "", `#${LAST_SECTION}`);

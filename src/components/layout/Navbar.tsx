@@ -21,19 +21,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  // Hydration lock: restore scroll on direct link / refresh and hold it for
-  // 1 second while Next.js finishes hydration (prevents the jump-to-top race).
+  // Hydration lock: snap to hash immediately, then re-enforce every 50ms for
+  // 2 seconds — long enough to outlast Next.js App Router's initialization.
+  // The window.scrollTo intercept in useScrollSpy handles the root cause;
+  // this lock is the safety net in case anything else moves the page.
   useEffect(() => {
     const hash = window.location.hash;
     if (!hash) return;
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     const el = document.querySelector(hash);
     if (!el) return;
-    // Snap immediately (instant beats Next.js's layout shifts)
     el.scrollIntoView({ behavior: "instant" });
-    // Re-enforce every 100ms for 1 second so any hydration jump gets corrected
-    const lock = setInterval(() => el.scrollIntoView({ behavior: "instant" }), 100);
-    setTimeout(() => clearInterval(lock), 1000);
+    const lock = setInterval(() => el.scrollIntoView({ behavior: "instant" }), 50);
+    setTimeout(() => clearInterval(lock), 2000);
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
