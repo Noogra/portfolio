@@ -24,17 +24,11 @@ if (typeof window !== "undefined") {
       if (top !== 0) _nativeScrollTo(xOrOptions as any, y);
     } as typeof window.scrollTo;
 
-    // FLICKER FIX: Override CSS scroll-behavior to 'auto' for the hydration
-    // window. With scroll-behavior:smooth in the CSS, any scroll that slips
-    // past the intercept (or is triggered by the browser itself) would visually
-    // animate, making the brief upward pull visible. Forcing 'auto' makes every
-    // scroll during this window physically instant — nothing for the eye to catch.
-    document.documentElement.style.scrollBehavior = "auto";
-
-    // Restore both the native scrollTo and the CSS smooth behavior once settled.
+    // Restore the native scrollTo after Next.js has settled.
+    // Note: scrollBehavior override is handled inside useEffect below to avoid
+    // touching the DOM before React hydrates (which causes a hydration mismatch).
     setTimeout(() => {
       window.scrollTo = _nativeScrollTo;
-      document.documentElement.style.scrollBehavior = "";
     }, 2000);
   }
 }
@@ -55,6 +49,18 @@ export function useScrollSpy(): string {
   const mountedAt = useRef(Date.now());
 
   useEffect(() => {
+    // ── scrollBehavior override ──────────────────────────────────────
+    // Must live here (not module-level) to avoid SSR/hydration mismatch.
+    // Disabling smooth scroll for 2 seconds means any scroll during the
+    // hydration window — ours, Next.js's, or the browser's — is instant
+    // and invisible. Restored once Next.js has settled.
+    if (window.location.hash) {
+      document.documentElement.style.scrollBehavior = "auto";
+      setTimeout(() => {
+        document.documentElement.style.scrollBehavior = "";
+      }, 2000);
+    }
+
     // ── Intersection Observer ────────────────────────────────────────
     const observer = new IntersectionObserver(
       (entries) => {
