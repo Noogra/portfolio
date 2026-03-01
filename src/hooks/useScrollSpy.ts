@@ -21,7 +21,7 @@ if (typeof window !== "undefined") {
           ? (xOrOptions?.top ?? 0)
           : Number(xOrOptions ?? 0);
       // Pass through any scroll that isn't going to the top; drop the rest.
-      if (top !== 0) _nativeScrollTo(xOrOptions as any, y);
+      if (top !== 0) _nativeScrollTo(xOrOptions as any, y as any);
     } as typeof window.scrollTo;
 
     // Restore the native scrollTo after Next.js has settled.
