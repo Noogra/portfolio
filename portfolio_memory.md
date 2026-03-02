@@ -57,9 +57,9 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 |---|---|
 | Languages | TypeScript, JavaScript, Java, C, C++ |
 | Frontend | React, Next.js, Tailwind CSS, Framer Motion, HTML / CSS |
-| Backend | Node.js, REST, Socket.io |
-| Databases | MongoDB, MySQL, SQLite |
-| DevOps & Tools | Git, GitHub Actions, Vercel, Linux, Unity, Android Studio |
+| Backend | Node.js, REST, Socket.io, Prisma |
+| Databases | MongoDB, MySQL, SQLite, Supabase |
+| DevOps & Tools | Git, GitHub Actions, Vercel, Linux, Unity, Android Studio, Cloudinary |
 | AI / ML | OpenAI API, Anthropic API, Claude Code |
 
 ## Project Filter ↔ Skills Sync Rule
@@ -71,6 +71,7 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 | 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | ✅ | ✅ |
 | 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API | ✅ | ✅ |
 | 03 | SyncSession | React, Node.js, MongoDB, Socket.io | ✅ github.com/Noogra/jamoveo | ✅ jamoveo-eight.vercel.app |
+| 04 | PawSwipe | Next.js, TypeScript, Supabase, Prisma, Framer Motion, Cloudinary | ✅ github.com/Noogra/paw-swipe | ✅ paw-swipe-seven.vercel.app |
 
 ## Terminal Features
 - Boot sequence (3 lines, staggered 350ms)

@@ -69,19 +69,19 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id:     "backend",
     label:  "Backend",
     accent: "text-emerald-400",
-    skills: ["Node.js", "REST", "Socket.io"],
+    skills: ["Node.js", "REST", "Socket.io", "Prisma"],
   },
   {
     id:     "databases",
     label:  "Databases",
     accent: "text-violet-400",
-    skills: ["MongoDB", "MySQL", "SQLite"],
+    skills: ["MongoDB", "MySQL", "SQLite", "Supabase"],
   },
   {
     id:     "devops",
     label:  "DevOps & Tools",
     accent: "text-amber-400",
-    skills: ["Git", "GitHub Actions", "Vercel", "Linux", "Unity", "Android Studio"],
+    skills: ["Git", "GitHub Actions", "Vercel", "Linux", "Unity", "Android Studio", "Cloudinary"],
   },
   {
     id:     "ai",
@@ -120,6 +120,15 @@ export const PROJECTS: Project[] = [
     github:      "https://github.com/Noogra/jamoveo",
     demo:        "https://jamoveo-eight.vercel.app/",
   },
+  {
+    id:          "pawswipe",
+    number:      "04",
+    title:       "PawSwipe",
+    description: "Full-stack pet adoption platform with a Tinder-style swipe interface. Aggregates adoptable pets from multiple shelters, supports two user roles — adopters swipe a live feed while shelters manage listings from a dashboard — with role-based route protection and optimistic UI.",
+    tech:        ["Next.js", "TypeScript", "Supabase", "Prisma", "Framer Motion", "Cloudinary"],
+    github:      "https://github.com/Noogra/paw-swipe",
+    demo:        "https://paw-swipe-seven.vercel.app/",
+  },
 ];
 
 // ─── Tag colour map ────────────────────────────────────────────
@@ -139,6 +148,9 @@ export const TAG_COLORS: Record<string, string> = {
   "SQLite":       "text-orange-400  border-orange-400/20 bg-orange-400/5",
   "Anthropic API":"text-violet-400  border-violet-400/20 bg-violet-400/5",
   "Socket.io":    "text-teal-400    border-teal-400/20   bg-teal-400/5",
+  "Supabase":     "text-emerald-400 border-emerald-400/20 bg-emerald-400/5",
+  "Prisma":       "text-indigo-300  border-indigo-300/20 bg-indigo-300/5",
+  "Cloudinary":   "text-sky-300     border-sky-300/20    bg-sky-300/5",
 };
 
 export const TAG_DEFAULT =
