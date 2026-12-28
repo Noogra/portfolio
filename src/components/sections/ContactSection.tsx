@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
+import { CONTACT_LIMITS, HONEYPOT_FIELD } from "@/lib/contact";
 import { PROFILE } from "@/lib/profile";
 
 // ─── Social links ─────────────────────────────────────────────
@@ -49,28 +50,38 @@ const INPUT_CLASS =
 
 type Status = "idle" | "loading" | "success" | "error";
 
+const GENERIC_ERROR = "Something went wrong. Try emailing me directly.";
+
 // ─── Section ──────────────────────────────────────────────────
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<Status>("idle");
+  const [errorText, setErrorText] = useState(GENERIC_ERROR);
 
   const set = (field: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [field]: e.target.value }));
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const honeypot = new FormData(e.currentTarget).get(HONEYPOT_FIELD);
     setStatus("loading");
     try {
       const res = await fetch("/api/contact", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify(form),
+        body:    JSON.stringify({ ...form, [HONEYPOT_FIELD]: honeypot }),
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        setErrorText(data?.error ?? GENERIC_ERROR);
+        setStatus("error");
+        return;
+      }
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
     } catch {
+      setErrorText(GENERIC_ERROR);
       setStatus("error");
     }
   };
@@ -141,10 +152,14 @@ export default function ContactSection() {
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <label className="font-mono text-xs text-(--text-dim)">Name</label>
+              <label htmlFor="contact-name" className="font-mono text-xs text-(--text-dim)">Name</label>
               <input
+                id="contact-name"
+                name="name"
                 type="text"
+                autoComplete="name"
                 required
+                maxLength={CONTACT_LIMITS.name}
                 placeholder="Your name"
                 value={form.name}
                 onChange={set("name")}
@@ -152,10 +167,14 @@ export default function ContactSection() {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="font-mono text-xs text-(--text-dim)">Email</label>
+              <label htmlFor="contact-email" className="font-mono text-xs text-(--text-dim)">Email</label>
               <input
+                id="contact-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
+                maxLength={CONTACT_LIMITS.email}
                 placeholder="you@example.com"
                 value={form.email}
                 onChange={set("email")}
@@ -165,15 +184,23 @@ export default function ContactSection() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="font-mono text-xs text-(--text-dim)">Message</label>
+            <label htmlFor="contact-message" className="font-mono text-xs text-(--text-dim)">Message</label>
             <textarea
+              id="contact-message"
+              name="message"
               required
+              maxLength={CONTACT_LIMITS.message}
               rows={5}
               placeholder="Tell me about the opportunity or project..."
               value={form.message}
               onChange={set("message")}
               className={`${INPUT_CLASS} resize-none`}
             />
+          </div>
+
+          {/* Spam trap: hidden from people and screen readers */}
+          <div className="hidden" aria-hidden="true">
+            <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
           </div>
 
           {/* Submit */}
@@ -190,13 +217,13 @@ export default function ContactSection() {
 
           {/* Feedback */}
           {status === "success" && (
-            <p className="font-mono text-xs text-emerald-400">
+            <p role="status" className="font-mono text-xs text-emerald-400">
               ✓ Message sent. I&apos;ll get back to you soon.
             </p>
           )}
           {status === "error" && (
-            <p className="font-mono text-xs text-red-400">
-              Something went wrong. Try emailing me directly.
+            <p role="alert" className="font-mono text-xs text-red-400">
+              {errorText}
             </p>
           )}
         </motion.form>
