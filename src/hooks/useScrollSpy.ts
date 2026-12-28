@@ -21,7 +21,14 @@ if (typeof window !== "undefined") {
           ? (xOrOptions?.top ?? 0)
           : Number(xOrOptions ?? 0);
       // Pass through any scroll that isn't going to the top; drop the rest.
-      if (top !== 0) _nativeScrollTo(xOrOptions as any, y as any);
+      // Narrow to the matching native overload instead of casting.
+      if (top !== 0) {
+        if (typeof xOrOptions === "object" && xOrOptions !== null) {
+          _nativeScrollTo(xOrOptions);
+        } else {
+          _nativeScrollTo(Number(xOrOptions ?? 0), Number(y ?? 0));
+        }
+      }
     } as typeof window.scrollTo;
 
     // Restore the native scrollTo after Next.js has settled.
@@ -44,11 +51,15 @@ const LAST_SECTION = SECTION_IDS[SECTION_IDS.length - 1];
 export function useScrollSpy(): string {
   const [activeId, setActiveId] = useState("");
   const visible   = useRef<Set<string>>(new Set());
-  // Initialized at hook creation time (not inside useEffect) so the 2-second
-  // protection window in the scroll listener starts as early as possible.
-  const mountedAt = useRef(Date.now());
+  // Stamped at the top of the effect below rather than during render — calling
+  // Date.now() while rendering is impure. Both readers (the IO callback and the
+  // scroll listener) are registered inside that same effect, so they can never
+  // observe the placeholder 0.
+  const mountedAt = useRef(0);
 
   useEffect(() => {
+    mountedAt.current = Date.now();
+
     // ── scrollBehavior override ──────────────────────────────────────
     // Must live here (not module-level) to avoid SSR/hydration mismatch.
     // Disabling smooth scroll for 2 seconds means any scroll during the

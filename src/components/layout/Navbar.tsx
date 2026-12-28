@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 const NAV_LINKS = [
@@ -68,13 +69,13 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
 
         {/* Logo */}
-        <a
+        <Link
           href="/"
           onClick={handleLogoClick}
           className="font-mono text-sm font-semibold tracking-widest text-(--cyan) uppercase hover:opacity-75 transition-opacity"
         >
           &lt;Nir /&gt;
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-7">

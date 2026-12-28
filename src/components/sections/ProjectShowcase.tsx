@@ -35,7 +35,7 @@ export default function ProjectShowcase() {
         className="mb-12"
       >
         <p className="mb-2 font-mono text-xs tracking-widest text-(--cyan) uppercase">
-          // projects
+          {"// projects"}
         </p>
         <h2 className="text-3xl font-bold text-(--text-base) sm:text-4xl">
           Things I&apos;ve Built

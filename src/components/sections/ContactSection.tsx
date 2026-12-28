@@ -87,7 +87,7 @@ export default function ContactSection() {
         className="mb-16"
       >
         <p className="mb-2 font-mono text-xs tracking-widest text-(--cyan) uppercase">
-          // contact
+          {"// contact"}
         </p>
         <h2 className="text-3xl font-bold text-(--text-base) sm:text-4xl">
           Let&apos;s Build Something
