@@ -24,13 +24,13 @@ const uid = () => ++_id;
 function Line({ kind, text }: { kind: LineKind; text: string }) {
   switch (kind) {
     case "highlight":
-      return <p className="font-semibold text-(--cyan)">{text || "\u00A0"}</p>;
+      return <p className="whitespace-pre-wrap font-semibold text-(--cyan)">{text || "\u00A0"}</p>;
     case "error":
-      return <p className="text-red-400">{text || "\u00A0"}</p>;
+      return <p className="whitespace-pre-wrap text-red-400">{text || "\u00A0"}</p>;
     case "boot":
-      return <p className="text-(--text-muted)">{text || "\u00A0"}</p>;
+      return <p className="whitespace-pre-wrap text-(--text-muted)">{text || "\u00A0"}</p>;
     default:
-      return <p className="text-(--text-base)">{text || "\u00A0"}</p>;
+      return <p className="whitespace-pre-wrap text-(--text-base)">{text || "\u00A0"}</p>;
   }
 }
 
@@ -68,8 +68,10 @@ export default function TerminalHero() {
   }, [lines]);
 
   // ── Focus input once ready ────────────────────────────────────
+  // preventScroll: a plain focus() scrolls the page back up to the terminal,
+  // yanking visitors who opened a #section link or already scrolled down.
   useEffect(() => {
-    if (ready) inputRef.current?.focus();
+    if (ready) inputRef.current?.focus({ preventScroll: true });
   }, [ready]);
 
   // ── Keyboard handler ─────────────────────────────────────────
@@ -201,7 +203,7 @@ export default function TerminalHero() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-(--text-base) outline-none caret-cyan-400"
+                className="flex-1 bg-transparent text-(--text-base) outline-none! caret-cyan-400"
                 spellCheck={false}
                 autoComplete="off"
                 autoCorrect="off"
