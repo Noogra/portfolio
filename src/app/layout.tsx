@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const BASE_URL = "https://nir.dev"; // update after Vercel deploy
+const BASE_URL = "https://portfolio-seven-beryl-20.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
