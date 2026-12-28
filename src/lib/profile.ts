@@ -99,6 +99,7 @@ export const PROJECTS: Project[] = [
     title:       "Developer Portfolio",
     description: "This site. A high-end CS portfolio with an interactive terminal hero and animated project showcase.",
     tech:        ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    github:      "https://github.com/Noogra/portfolio",
     demo:        "https://portfolio-seven-beryl-20.vercel.app/",
   },
   {
@@ -106,7 +107,7 @@ export const PROJECTS: Project[] = [
     number:      "02",
     title:       "Tech Store E-commerce & Business Management System",
     description: "A full-stack e-commerce solution tailored for a physical cellular store. Features a dynamic storefront, a secure Admin Dashboard, automated inventory management with low-stock alerts, and an AI-driven financial module that processes invoices and tracks supplier debts using LLMs.",
-    tech:        ["React", "Node.js", "Tailwind CSS", "SQLite", "Anthropic API"],
+    tech:        ["React", "Node.js", "Tailwind CSS", "Supabase", "Anthropic API"],
     demo:        "https://ecommerce-tech-store-ecru.vercel.app/",
   },
   {
@@ -132,6 +133,7 @@ export const PROJECTS: Project[] = [
     title:       "Weddix",
     description: "A private photo-sharing app for weddings. Guests scan a QR code, enter their name, and share photos in a real-time gallery with likes and comments — no app download or account needed. Works offline by queuing uploads until the connection returns, with an admin dashboard for managing events and exporting photos to Google Drive.",
     tech:        ["Next.js", "TypeScript", "Tailwind CSS", "tRPC", "Supabase", "Google APIs"],
+    github:      "https://github.com/Noogra/event-moments",
     demo:        "https://weddix.vercel.app/",
   },
   {
@@ -139,7 +141,8 @@ export const PROJECTS: Project[] = [
     number:      "06",
     title:       "WhatsApp Personal Assistant",
     description: "An AI agent that runs daily life from a WhatsApp chat, in Hebrew. Understands text, voice notes, and photos to manage calendar, reminders, tasks, email, and expenses — including reading receipts — and proactively sends morning digests and budget alerts.",
-    tech:        ["TypeScript", "Node.js", "Anthropic API", "OpenAI API", "Google APIs"],
+    tech:        ["TypeScript", "Node.js", "Anthropic API", "Google APIs"],
+    github:      "https://github.com/Noogra/personal-assistant-agent",
   },
 ];
 

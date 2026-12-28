@@ -66,12 +66,12 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 ## Current Projects
 | # | Title | Tech | GitHub | Demo |
 |---|---|---|---|---|
-| 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | private | ✅ |
-| 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API | private | ✅ |
+| 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | ✅ github.com/Noogra/portfolio | ✅ |
+| 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, Supabase, Anthropic API | private | ✅ |
 | 03 | SyncSession | React, Node.js, MongoDB, Socket.io | ✅ github.com/Noogra/jamoveo | ✅ jamoveo-eight.vercel.app |
 | 04 | Appointment Scheduling & Business Management Website | Next.js, TypeScript, Tailwind CSS, Supabase, Google APIs | private | ✅ liorbcosmetics.com |
-| 05 | Weddix (repo: event-moments) | Next.js, TypeScript, Tailwind CSS, tRPC, Supabase, Google APIs | private | ✅ weddix.vercel.app |
-| 06 | WhatsApp Personal Assistant | TypeScript, Node.js, Anthropic API, OpenAI API, Google APIs | private | none (single user) |
+| 05 | Weddix (repo: event-moments) | Next.js, TypeScript, Tailwind CSS, tRPC, Supabase, Google APIs | ✅ github.com/Noogra/event-moments | ✅ weddix.vercel.app |
+| 06 | WhatsApp Personal Assistant | TypeScript, Node.js, Anthropic API, Google APIs | ✅ github.com/Noogra/personal-assistant-agent | none (single user) |
 
 ## Terminal Features
 - Boot sequence (3 lines, staggered 350ms)

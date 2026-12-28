@@ -39,7 +39,7 @@
 ### PhoneStop — E-commerce & Business Management System
 A full-stack e-commerce platform tailored for a physical cellular store. Features a dynamic storefront, secure admin dashboard, automated inventory management with low-stock alerts, and an AI-driven financial module that processes invoices and tracks supplier debts using LLMs.
 
-**Stack:** React · Node.js · Tailwind CSS · SQLite · Anthropic API · Recharts
+**Stack:** React · Node.js · Tailwind CSS · PostgreSQL (Supabase) · Anthropic API · Recharts
 
 ---
 
