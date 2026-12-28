@@ -99,7 +99,6 @@ export const PROJECTS: Project[] = [
     title:       "Developer Portfolio",
     description: "This site. A high-end CS portfolio with an interactive terminal hero and animated project showcase.",
     tech:        ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    github:      "https://github.com/Noogra/portfolio",
     demo:        "https://portfolio-seven-beryl-20.vercel.app/",
   },
   {
@@ -108,7 +107,6 @@ export const PROJECTS: Project[] = [
     title:       "Tech Store E-commerce & Business Management System",
     description: "A full-stack e-commerce solution tailored for a physical cellular store. Features a dynamic storefront, a secure Admin Dashboard, automated inventory management with low-stock alerts, and an AI-driven financial module that processes invoices and tracks supplier debts using LLMs.",
     tech:        ["React", "Node.js", "Tailwind CSS", "SQLite", "Anthropic API"],
-    github:      "https://github.com/Noogra/ecommerce-tech-store",
     demo:        "https://ecommerce-tech-store-ecru.vercel.app/",
   },
   {
@@ -119,15 +117,6 @@ export const PROJECTS: Project[] = [
     tech:        ["React", "Node.js", "MongoDB", "Socket.io"],
     github:      "https://github.com/Noogra/jamoveo",
     demo:        "https://jamoveo-eight.vercel.app/",
-  },
-  {
-    id:          "pawswipe",
-    number:      "04",
-    title:       "PawSwipe",
-    description: "Full-stack pet adoption platform with a Tinder-style swipe interface. Aggregates adoptable pets from multiple shelters, supports two user roles — adopters swipe a live feed while shelters manage listings from a dashboard — with role-based route protection and optimistic UI.",
-    tech:        ["Next.js", "TypeScript", "Supabase", "Prisma", "Framer Motion", "Cloudinary"],
-    github:      "https://github.com/Noogra/paw-swipe",
-    demo:        "https://paw-swipe-seven.vercel.app/",
   },
 ];
 

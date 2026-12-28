@@ -66,10 +66,9 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 ## Current Projects
 | # | Title | Tech | GitHub | Demo |
 |---|---|---|---|---|
-| 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | ✅ | ✅ |
-| 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API | ✅ | ✅ |
+| 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | private | ✅ |
+| 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API | private | ✅ |
 | 03 | SyncSession | React, Node.js, MongoDB, Socket.io | ✅ github.com/Noogra/jamoveo | ✅ jamoveo-eight.vercel.app |
-| 04 | PawSwipe | Next.js, TypeScript, Supabase, Prisma, Framer Motion, Cloudinary | ✅ github.com/Noogra/paw-swipe | ✅ paw-swipe-seven.vercel.app |
 
 ## Terminal Features
 - Boot sequence (3 lines, staggered 350ms)
