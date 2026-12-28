@@ -55,7 +55,7 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 |---|---|
 | Languages | TypeScript, JavaScript, Java, C, C++ |
 | Frontend | React, Next.js, Tailwind CSS, Framer Motion, HTML / CSS |
-| Backend | Node.js, REST, Socket.io, Prisma |
+| Backend | Node.js, REST, tRPC, Socket.io, Prisma, Google APIs |
 | Databases | MongoDB, MySQL, SQLite, Supabase |
 | DevOps & Tools | Git, GitHub Actions, Vercel, Linux, Unity, Android Studio, Cloudinary |
 | AI / ML | OpenAI API, Anthropic API, Claude Code |
@@ -69,6 +69,9 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 | 01 | Developer Portfolio | Next.js, TypeScript, Tailwind CSS, Framer Motion | private | ✅ |
 | 02 | Tech Store E-commerce & Business Management System | React, Node.js, Tailwind CSS, SQLite, Anthropic API | private | ✅ |
 | 03 | SyncSession | React, Node.js, MongoDB, Socket.io | ✅ github.com/Noogra/jamoveo | ✅ jamoveo-eight.vercel.app |
+| 04 | Appointment Scheduling & Business Management Website | Next.js, TypeScript, Tailwind CSS, Supabase, Google APIs | private | ✅ liorbcosmetics.com |
+| 05 | Weddix (repo: event-moments) | Next.js, TypeScript, Tailwind CSS, tRPC, Supabase, Google APIs | private | ✅ weddix.vercel.app |
+| 06 | WhatsApp Personal Assistant | TypeScript, Node.js, Anthropic API, OpenAI API, Google APIs | private | none (single user) |
 
 ## Terminal Features
 - Boot sequence (3 lines, staggered 350ms)

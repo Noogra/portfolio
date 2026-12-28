@@ -107,7 +107,7 @@ export function showProject(id: string): OutputLine[] | null {
     gap(),
     out(`  Tech    →  ${p.tech.join(" · ")}`),
     ...(p.github ? [out(`  GitHub  →  ${p.github}`)] : []),
-    ...(p.demo   ? [out(`  Demo    →  ${p.demo}`)]   : [out("  Demo    →  (coming soon)")]),
+    ...(p.demo   ? [out(`  Demo    →  ${p.demo}`)]   : []),
   ];
 }
 

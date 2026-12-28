@@ -69,7 +69,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id:     "backend",
     label:  "Backend",
     accent: "text-emerald-400",
-    skills: ["Node.js", "REST", "Socket.io", "Prisma"],
+    skills: ["Node.js", "REST", "tRPC", "Socket.io", "Prisma", "Google APIs"],
   },
   {
     id:     "databases",
@@ -118,6 +118,29 @@ export const PROJECTS: Project[] = [
     github:      "https://github.com/Noogra/jamoveo",
     demo:        "https://jamoveo-eight.vercel.app/",
   },
+  {
+    id:          "booking",
+    number:      "04",
+    title:       "Appointment Scheduling & Business Management Website",
+    description: "A live booking website and admin dashboard for a beauty business. Clients book online through a step-by-step flow with real-time availability. The owner approves appointments, manages services and clients, and tracks payments and monthly revenue, with approved bookings synced to Google Calendar.",
+    tech:        ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Google APIs"],
+    demo:        "https://liorbcosmetics.com/",
+  },
+  {
+    id:          "weddix",
+    number:      "05",
+    title:       "Weddix",
+    description: "A private photo-sharing app for weddings. Guests scan a QR code, enter their name, and share photos in a real-time gallery with likes and comments — no app download or account needed. Works offline by queuing uploads until the connection returns, with an admin dashboard for managing events and exporting photos to Google Drive.",
+    tech:        ["Next.js", "TypeScript", "Tailwind CSS", "tRPC", "Supabase", "Google APIs"],
+    demo:        "https://weddix.vercel.app/",
+  },
+  {
+    id:          "assistant",
+    number:      "06",
+    title:       "WhatsApp Personal Assistant",
+    description: "An AI agent that runs daily life from a WhatsApp chat, in Hebrew. Understands text, voice notes, and photos to manage calendar, reminders, tasks, email, and expenses — including reading receipts — and proactively sends morning digests and budget alerts.",
+    tech:        ["TypeScript", "Node.js", "Anthropic API", "OpenAI API", "Google APIs"],
+  },
 ];
 
 // ─── Tag colour map ────────────────────────────────────────────
@@ -140,6 +163,9 @@ export const TAG_COLORS: Record<string, string> = {
   "Supabase":     "text-emerald-400 border-emerald-400/20 bg-emerald-400/5",
   "Prisma":       "text-indigo-300  border-indigo-300/20 bg-indigo-300/5",
   "Cloudinary":   "text-sky-300     border-sky-300/20    bg-sky-300/5",
+  "tRPC":         "text-blue-300    border-blue-300/20   bg-blue-300/5",
+  "Google APIs":  "text-amber-300   border-amber-300/20  bg-amber-300/5",
+  "OpenAI API":   "text-emerald-300 border-emerald-300/20 bg-emerald-300/5",
 };
 
 export const TAG_DEFAULT =
