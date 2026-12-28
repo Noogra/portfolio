@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, KeyboardEvent } from "react";
 import { motion } from "framer-motion";
 import {
-  AI_PROMPT,
   BOOT_SEQUENCE,
   COMMANDS,
   LineKind,
@@ -12,17 +11,10 @@ import {
 } from "@/lib/terminal-commands";
 
 // ─── Types ──────────────────────────────────────────────────────
-type Mode = "command" | "ai";
-
 interface TerminalLine {
   id: number;
   kind: LineKind;
   text: string;
-}
-
-interface AiMessage {
-  role: "user" | "assistant";
-  content: string;
 }
 
 let _id = 0;
@@ -37,15 +29,6 @@ function Line({ kind, text }: { kind: LineKind; text: string }) {
       return <p className="text-red-400">{text || "\u00A0"}</p>;
     case "boot":
       return <p className="text-(--text-muted)">{text || "\u00A0"}</p>;
-    case "system":
-      return <p className="text-amber-400">{text || "\u00A0"}</p>;
-    case "ai":
-      return (
-        <div className="flex gap-2">
-          <span className="shrink-0 select-none text-violet-400">AI &gt;</span>
-          <span className="min-w-0 whitespace-pre-wrap break-words text-violet-300">{text}</span>
-        </div>
-      );
     default:
       return <p className="text-(--text-base)">{text || "\u00A0"}</p>;
   }
@@ -58,15 +41,9 @@ export default function TerminalHero() {
   const [cmdHistory, setCmdHistory]     = useState<string[]>([]);
   const [historyIdx, setHistoryIdx]     = useState(-1);
   const [ready, setReady]               = useState(false);
-  const [mode, setMode]                 = useState<Mode>("command");
-  const [streamingText, setStreamingText] = useState<string | null>(null);
 
-  const aiHistory = useRef<AiMessage[]>([]);
   const inputRef  = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  const activePrompt = mode === "ai" ? AI_PROMPT : PROMPT;
-  const isStreaming  = streamingText !== null;
 
   // ── Boot sequence ─────────────────────────────────────────────
   useEffect(() => {
@@ -88,7 +65,7 @@ export default function TerminalHero() {
   useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [lines, streamingText]);
+  }, [lines]);
 
   // ── Focus input once ready ────────────────────────────────────
   useEffect(() => {
@@ -98,7 +75,7 @@ export default function TerminalHero() {
   // ── Keyboard handler ─────────────────────────────────────────
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      if (!isStreaming) submit(input.trim());
+      submit(input.trim());
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       const next = Math.min(historyIdx + 1, cmdHistory.length - 1);
@@ -112,38 +89,22 @@ export default function TerminalHero() {
     }
   };
 
-  // ── Main submit dispatcher ────────────────────────────────────
+  // ── Submit ────────────────────────────────────────────────────
   const submit = (cmd: string) => {
     if (!cmd) return;
     setCmdHistory((h) => [cmd, ...h]);
     setHistoryIdx(-1);
     setInput("");
 
-    if (mode === "ai") {
-      handleAiInput(cmd);
-      return;
-    }
     handleCommand(cmd);
   };
 
-  // ── Command mode ─────────────────────────────────────────────
+  // ── Run command ──────────────────────────────────────────────
   const handleCommand = (cmd: string) => {
     const promptLine: TerminalLine = { id: uid(), kind: "prompt", text: cmd };
 
     if (cmd === "clear") {
       setLines([]);
-      return;
-    }
-
-    if (cmd === "ask-ai") {
-      setMode("ai");
-      aiHistory.current = [];
-      setLines((prev) => [
-        ...prev,
-        promptLine,
-        { id: uid(), kind: "system", text: "⟡  Entering AI mode. Ask me anything about this developer." },
-        { id: uid(), kind: "system", text: "   Type 'exit' or 'clear' to return to command mode." },
-      ]);
       return;
     }
 
@@ -164,74 +125,6 @@ export default function TerminalHero() {
       : [{ id: uid(), kind: "error", text: `command not found: ${cmd}  (type 'help' for a list)` }];
 
     setLines((prev) => [...prev, promptLine, ...outputLines]);
-  };
-
-  // ── AI mode input ─────────────────────────────────────────────
-  const handleAiInput = (cmd: string) => {
-    const promptLine: TerminalLine = { id: uid(), kind: "prompt", text: cmd };
-
-    if (cmd === "exit") {
-      setMode("command");
-      aiHistory.current = [];
-      setLines((prev) => [
-        ...prev,
-        promptLine,
-        { id: uid(), kind: "system", text: "⟡  Exited AI mode. Back to command mode." },
-      ]);
-      return;
-    }
-
-    if (cmd === "clear") {
-      setMode("command");
-      aiHistory.current = [];
-      setLines([]);
-      return;
-    }
-
-    // Send to AI
-    setLines((prev) => [...prev, promptLine]);
-    streamAiResponse(cmd);
-  };
-
-  // ── Streaming call ────────────────────────────────────────────
-  const streamAiResponse = async (message: string) => {
-    setStreamingText("");
-
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: aiHistory.current }),
-      });
-
-      if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-
-      const reader  = res.body.getReader();
-      const decoder = new TextDecoder();
-      let fullText  = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        fullText += decoder.decode(value, { stream: true });
-        setStreamingText(fullText);
-      }
-
-      // Commit to history + lines
-      aiHistory.current = [
-        ...aiHistory.current,
-        { role: "user",      content: message  },
-        { role: "assistant", content: fullText },
-      ];
-      setLines((prev) => [...prev, { id: uid(), kind: "ai", text: fullText }]);
-    } catch {
-      setLines((prev) => [
-        ...prev,
-        { id: uid(), kind: "error", text: "AI error: could not reach the agent. Check your API key." },
-      ]);
-    } finally {
-      setStreamingText(null);
-    }
   };
 
   // ── Render ────────────────────────────────────────────────────
@@ -275,7 +168,7 @@ export default function TerminalHero() {
           <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
           <span className="h-3 w-3 rounded-full bg-[#28c840]" />
           <span className="mx-auto font-mono text-xs tracking-wider text-(--text-dim)">
-            {mode === "ai" ? "portfolio — AI mode — 80×24" : "portfolio — bash — 80×24"}
+            portfolio — bash — 80×24
           </span>
         </div>
 
@@ -287,8 +180,8 @@ export default function TerminalHero() {
           {lines.map((line) =>
             line.kind === "prompt" ? (
               <div key={line.id} className="flex gap-2">
-                <span className={`shrink-0 select-none ${mode === "ai" ? "text-violet-400" : "text-(--cyan)"}`}>
-                  {line.kind === "prompt" && (aiHistory.current.length > 0 || mode === "command") ? activePrompt : PROMPT}
+                <span className="shrink-0 select-none text-(--cyan)">
+                  {PROMPT}
                 </span>
                 <span className="min-w-0 break-all text-(--text-base)">{line.text}</span>
               </div>
@@ -297,22 +190,11 @@ export default function TerminalHero() {
             )
           )}
 
-          {/* Streaming AI response */}
-          {isStreaming && (
-            <div className="flex gap-2">
-              <span className="shrink-0 select-none text-violet-400">AI &gt;</span>
-              <span className="min-w-0 whitespace-pre-wrap break-words text-violet-300">
-                {streamingText}
-                <span className="animate-pulse">▋</span>
-              </span>
-            </div>
-          )}
-
           {/* Live input row */}
-          {ready && !isStreaming && (
+          {ready && (
             <div className="flex items-center gap-2 mt-0.5">
-              <span className={`shrink-0 select-none ${mode === "ai" ? "text-violet-400" : "text-(--cyan)"}`}>
-                {activePrompt}
+              <span className="shrink-0 select-none text-(--cyan)">
+                {PROMPT}
               </span>
               <input
                 ref={inputRef}

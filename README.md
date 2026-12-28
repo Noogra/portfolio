@@ -1,6 +1,6 @@
 # nir.dev — Developer Portfolio
 
-> A high-end, futuristic developer portfolio with an interactive terminal, AI career agent, and animated project showcase. Built for developers who want their GitHub to speak for itself.
+> A high-end, futuristic developer portfolio with an interactive terminal and animated project showcase. Built for developers who want their GitHub to speak for itself.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-nir.dev-00d9ff?style=flat-square&logo=vercel&logoColor=white)](https://portfolio-seven-beryl-20.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org)
@@ -13,7 +13,6 @@
 ## ✨ Key Features
 
 - **Interactive Terminal Hero** — A fully functional browser terminal with a command system (`help`, `whoami`, `skills`, `projects`, `contact`), command history navigation (↑↓), and boot sequence animation.
-- **AI Career Agent** — Type `ask-ai` in the terminal to enter a live conversation with a Claude-powered agent that knows my full background, skills, and projects. Streams responses in real time.
 - **Responsive Dark Mode UI** — Pixel-perfect on mobile (375px+) and desktop (1440px+). Glassmorphism cards, neon cyan/purple accents, and a subtle grid background texture.
 - **Single Source of Truth** — All content (bio, skills, projects, contact) lives in one file (`src/lib/profile.ts`). Updating it updates the terminal, project cards, skills grid, and contact section simultaneously.
 - **Animated Project Showcase** — Filterable project cards with Framer Motion entry and hover animations.
@@ -29,7 +28,6 @@
 | Language    | [TypeScript](https://typescriptlang.org)                   |
 | Styling     | [Tailwind CSS v4](https://tailwindcss.com)                 |
 | Animations  | [Framer Motion](https://www.framer.com/motion)             |
-| AI          | [Anthropic API](https://anthropic.com) — claude-haiku-4-5  |
 | Email       | [Resend](https://resend.com)                               |
 | Fonts       | Geist Sans + Geist Mono via `next/font`                    |
 | Hosting     | [Vercel](https://vercel.com) (region: fra1)                |
@@ -46,7 +44,7 @@ A full-stack e-commerce platform tailored for a physical cellular store. Feature
 ---
 
 ### Developer Portfolio *(this project)*
-The site you're looking at. An interactive terminal experience, streaming AI agent, animated project showcase, and contact form — all driven from a single data file.
+The site you're looking at. An interactive terminal experience, animated project showcase, and contact form — all driven from a single data file.
 
 **Stack:** Next.js · TypeScript · Tailwind CSS · Framer Motion
 
@@ -72,14 +70,12 @@ npm install
 Create a `.env.local` file in the root (see `.env.example` for reference):
 
 ```env
-ANTHROPIC_API_KEY=your_anthropic_api_key
 RESEND_API_KEY=your_resend_api_key
 CONTACT_EMAIL=your_email@example.com
 ```
 
 | Variable            | Description                                      |
 |---------------------|--------------------------------------------------|
-| `ANTHROPIC_API_KEY` | Powers the `ask-ai` terminal agent               |
 | `RESEND_API_KEY`    | Sends contact form emails                        |
 | `CONTACT_EMAIL`     | The inbox that receives contact form submissions |
 
@@ -107,7 +103,7 @@ Update your name, bio, skills, projects, and contact links — the terminal, car
 
 This project was built end-to-end using **[Claude Code](https://claude.ai/code)** — Anthropic's agentic CLI that writes, edits, and refactors code autonomously inside your terminal.
 
-The entire architecture, component structure, Single Source of Truth pattern, mobile responsiveness, and AI integration were designed and implemented through a Claude Code workflow. This reflects a modern approach to development where AI agents handle implementation while the developer focuses on direction and product decisions.
+The entire architecture, component structure, Single Source of Truth pattern, and mobile responsiveness were designed and implemented through a Claude Code workflow. This reflects a modern approach to development where AI agents handle implementation while the developer focuses on direction and product decisions.
 
 ---
 
@@ -117,7 +113,6 @@ The entire architecture, component structure, Single Source of Truth pattern, mo
 src/
 ├── app/
 │   ├── api/
-│   │   ├── chat/route.ts        # AI streaming endpoint
 │   │   └── contact/route.ts     # Contact form → Resend
 │   ├── layout.tsx               # Root layout, metadata, Navbar, Footer
 │   └── page.tsx                 # Page composition
@@ -126,7 +121,7 @@ src/
 │   │   ├── Navbar.tsx           # Sticky nav with hamburger menu
 │   │   └── Footer.tsx
 │   ├── sections/
-│   │   ├── TerminalHero.tsx     # Interactive terminal + AI mode
+│   │   ├── TerminalHero.tsx     # Interactive terminal
 │   │   ├── ProjectShowcase.tsx  # Filterable project cards
 │   │   ├── SkillsSection.tsx    # Skills grid
 │   │   └── ContactSection.tsx   # Contact form + links

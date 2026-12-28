@@ -1,6 +1,6 @@
 import { PROFILE, SKILL_CATEGORIES, PROJECTS } from "./profile";
 
-export type LineKind = "boot" | "prompt" | "output" | "error" | "highlight" | "ai" | "system";
+export type LineKind = "boot" | "prompt" | "output" | "error" | "highlight";
 
 export interface OutputLine {
   kind: Exclude<LineKind, "prompt">;
@@ -31,7 +31,6 @@ export const COMMANDS: Record<string, TerminalCommand> = {
       out("  projects          → featured projects"),
       out("  show <project>    → project details  (e.g. show syncsession)"),
       out("  contact           → get in touch"),
-      out("  ask-ai            → enter AI conversation mode"),
       out("  clear             → clear the terminal"),
       gap(),
       out("Tip: use ↑ / ↓ to navigate command history."),
@@ -119,5 +118,4 @@ export const BOOT_SEQUENCE: string[] = [
   "Welcome. Type 'help' to get started.",
 ];
 
-export const PROMPT    = "visitor@portfolio:~$";
-export const AI_PROMPT = "ai@portfolio:~$";
+export const PROMPT = "visitor@portfolio:~$";

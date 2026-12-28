@@ -10,7 +10,6 @@ High-end developer portfolio — premium, futuristic dark-mode site showcasing s
 - **Animations**: Framer Motion
 - **Fonts**: Geist Sans + Geist Mono via `next/font/google`
 - **Email**: Resend
-- **AI**: `@anthropic-ai/sdk` (claude-haiku-4-5-20251001)
 - **Hosting**: Vercel — **https://portfolio-seven-beryl-20.vercel.app/**
 
 ## Style Guide
@@ -21,7 +20,6 @@ High-end developer portfolio — premium, futuristic dark-mode site showcasing s
 ```
 src/
   app/
-    api/chat/route.ts       # AI streaming endpoint (maxDuration: 30)
     api/contact/route.ts    # Contact form → Resend
     layout.tsx              # Root layout, metadata, Navbar, Footer
     page.tsx                # Hero → Projects → Skills → Contact
@@ -75,11 +73,9 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 
 ## Terminal Features
 - Boot sequence (3 lines, staggered 350ms)
-- Commands: `help`, `whoami`, `about`, `skills`, `projects`, `show <id>`, `contact`, `clear`, `ask-ai`
+- Commands: `help`, `whoami`, `about`, `skills`, `projects`, `show <id>`, `contact`, `clear`
 - `show <project-id>` — displays full project detail (description, tech, links). Parsed via `[verb, ...args]` split in `handleCommand` before COMMANDS lookup. `showProject(id)` exported from `terminal-commands.ts`.
 - Arrow Up/Down history navigation
-- `ask-ai` → enters AI mode (`ai@portfolio:~$` violet prompt), full streaming with `▋` cursor
-- `exit` / `clear` → return to command mode
 - Section `id="about"` on TerminalHero — navbar "About" anchor works
 
 ## Mobile Responsiveness (done)
@@ -88,12 +84,6 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 - Cards: `hover:-translate-y-1` removed; replaced with Framer Motion `whileHover={{ y: -4 }}` to prevent CSS/FM transform conflict on touch
 - Terminal: `min-h-dvh` (was `min-h-screen`), `overflow-x-hidden`, `min-w-0 break-all` on flex prompt rows, responsive `text-xs sm:text-sm`
 - Sections: `px-4 sm:px-6`, `py-16 sm:py-24 lg:py-28`
-
-## AI Agent (ask-ai command)
-- `src/app/api/chat/route.ts` — system prompt is built at module load time from `profile.ts`
-- Imports `PROFILE`, `SKILL_CATEGORIES`, `PROJECTS` → agent always has accurate, up-to-date context
-- 60-word response limit enforced in system prompt rules
-- Model: `claude-haiku-4-5-20251001`, `max_tokens: 512`, streaming via `ReadableStream`
 
 ## Navbar Scroll & SPA Architecture
 - `src/hooks/useScrollSpy.ts` — custom IntersectionObserver hook (`rootMargin: "-20% 0px -40% 0px"`). SECTION_IDS = `["projects", "skills", "contact"]` (no "about" — logo handles top). `history.scrollRestoration = "manual"` runs at **module load time** (earliest possible). IO callbacks are silently ignored for the first **500ms** after mount (blackout ref) to prevent hydration layout shifts from corrupting state. `scroll` listener handles two edge cases: `scrollY < 50` → clears activeId + strips hash; `innerHeight + scrollY >= body.offsetHeight - 50` → forces `contact` active.
@@ -109,6 +99,6 @@ Terminal commands (`skills`, `projects`, `whoami`, `about`, `contact`) dynamical
 - `github?` field on `Project` is optional — cards hide the GitHub link when absent.
 - Tailwind v4 CSS-var syntax: `text-(--cyan)`, `bg-(--bg-elevated)`, etc.
 - Security headers set in `next.config.ts`.
-- `.env.local` holds `ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `CONTACT_EMAIL` (gitignored).
+- `.env.local` holds `RESEND_API_KEY`, `CONTACT_EMAIL` (gitignored).
 - `.env.example` is committed as a safe template.
 - Nir is **not a student** — no "CS Student", "internship", or student language anywhere.
